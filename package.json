@@ -1,0 +1,44 @@
+{
+  "name": "selinova-tech",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "NexusMarket – Professioneller Marktplatz für Webseiten kaufen & mieten. Basierend auf den Original-Prototypen von Selinova Tech.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "marketplace",
+    "websites",
+    "buy",
+    "rent",
+    "nexusmarket"
+  ],
+  "author": "Selinova Tech",
+  "license": "MIT",
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.27.0",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.4.1",
+    "autoprefixer": "^10.5.0",
+    "eslint": "^9.27.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.1.0",
+    "postcss": "^8.5.15",
+    "tailwindcss": "^4.3.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.32.1",
+    "vite": "^6.3.5"
+  }
+}
