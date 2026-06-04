@@ -16,11 +16,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .vercel
-designs/images
-public/images
-node_modules
-*.jpg
-*.png
-*.svg
+
+# Only ignore truly huge binaries we don't need on deploy
 *.exe
-OBS-Studio-32.1.2-Windows-x64-Installer.exe
+*.msi
+
+# Note: images, svgs, pngs, jpgs, logos MUST be included for the site to work (logos, offer previews, visitenkarten)
