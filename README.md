@@ -33,7 +33,7 @@ React-App: `http://localhost:5173`
 
 Wichtige statische Seiten (werden auch deployed):
 - `designs/index.html` (mit Konami)
-- `designs/unterseite1.html` … `designs/unterseite16.html`
+- `static/unterseite1.html` … `static/unterseite16.html` (production static sales pages)
 - `designs/admin-login.html` / `designs/admin-panel.html`
 - `designs/visitenkarte.html`
 - `designs/angebote-qr-selector.html`
@@ -45,10 +45,10 @@ Wichtige statische Seiten (werden auch deployed):
 npm run build
 ```
 
-Der Build kopiert automatisch `designs/` nach `dist/designs/`, sodass **beides** funktioniert:
+Der Build kopiert automatisch `static/` nach `dist/static/`, sodass **beides** funktioniert:
 
 - React-SPA unter `/` und `/angebot/*` etc.
-- Direkte statische HTMLs unter `/designs/unterseiteN.html`, `/demos/*.html`, `/designs/visitenkarte-vorne.png` etc.
+- Direkte statische HTMLs unter `/static/unterseiteN.html`, `/demos/*.html`, `/static/visitenkarte-vorne.png` etc. (bessere Ordnerstruktur für Produktion)
 
 **vercel.json** + angepasster Build-Script + bereinigte **.vercelignore** (Bilder/Logos/PNGs/SVGs werden mitgenommen) sind entscheidend dafür, dass nach dem Deploy alles korrekt angezeigt wird.
 
@@ -57,7 +57,7 @@ Der Build kopiert automatisch `designs/` nach `dist/designs/`, sodass **beides**
 ```
 .
 ├── index.html                 # Vite/React Einstieg (wird zur SPA-Shell)
-├── package.json               # WICHTIG: build-Skript mit designs/ Copy
+├── package.json               # WICHTIG: build-Skript mit static/ Copy nach dist/static/
 ├── vercel.json                # SPA-Fallback (statische Dateien haben Vorrang)
 ├── .vercelignore              # Bereinigt – keine Bilder blocken!
 ├── netlify.toml
@@ -65,26 +65,27 @@ Der Build kopiert automatisch `designs/` nach `dist/designs/`, sodass **beides**
 ├── public/
 │   ├── demos/                 # 18 vollständige interaktive HTML-Demos (AETHER, DÖNERO, Fitness, Immobilien etc.)
 │   └── images/                # Produkt-Vorschau-Bilder
-├── designs/                   # Statische Sovereign-Versionen (werden 1:1 deployed)
-│   ├── unterseite1.html … unterseite16.html   # Korrekte <title> = zukünftige Domains
+├── static/                    # Statische Sovereign-Versionen (werden 1:1 deployed unter /static/)
+│   ├── unterseite1.html … unterseite16.html   # Korrekte <title> = zukünftige Domains (shop-fashion.co.at etc.)
 │   ├── admin-login.html + admin-panel.html    # Vollständig, verschlüsselte Credentials
 │   ├── visitenkarte.html + visitenkarte-*.png # Mit Logo + QR (druckfertig)
 │   ├── angebote-qr-selector.html
-│   ├── logos/                 # 16 individuelle SVGs
 │   ├── kampange.html
-│   └── index.html             # Mit Konami-Code
+│   ├── static-index.html      # Mit Konami-Code (↑↑↓↓←→←→BA) → admin
+│   ├── logos/                 # 16 individuelle Asset-Logos (SVGs)
+│   └── mainboard.html         # Übersicht (Referenz)
 ├── *.md                       # LAUNCH_ROADMAP, 24H_LAUNCH_PLAN, PROJECT_SUMMARY, README
 └── (keine dist/, keine node_modules/, keine riesigen generierten PDFs/EXEs)
 ```
 
 **Wichtig für korrekte Anzeige nach Deploy:**
-- Die Ordner `designs/` und `public/demos/` + `public/images/` **müssen** im Repo sein.
-- Der Build-Befehl in package.json **muss** die Kopie von designs/ nach dist/designs/ machen.
-- .vercelignore darf keine *.png / *.svg / designs/images blockieren.
+- Die Ordner `static/` und `public/demos/` + `public/images/` **müssen** im Repo sein.
+- Der Build-Befehl in package.json **muss** die Kopie von `static/` nach `dist/static/` machen.
+- .vercelignore darf keine *.png / *.svg / Bilder blockieren.
 
 ## Admin-Zugang (statisch + React)
 
-Statische Versionen: `designs/admin-login.html`  
+Statische Versionen: `static/admin-login.html` / `static/admin-panel.html`  
 React: `/admin` (nach Login persistiert in localStorage)
 
 Zugangsdaten (Base64-obfuskiert in den HTML-Dateien):

@@ -4,7 +4,7 @@
 **Ziel:** Professioneller, rechtlich abgesicherter Digital-Asset-Marktplatz (DACH-Fokus)  
 **Aktueller Stand:** Lokales MVP / Prototypen-Status (Juni 2026)  
 **Dokument-Version:** 1.0 – Final Launch Preparation  
-**Erstellt:** Basierend auf 1:1 Codebase-Audit (src/, public/demos/, designs/, listings.ts, generateContracts.ts etc.)  
+**Erstellt:** Basierend auf 1:1 Codebase-Audit (src/, public/demos/, static/, listings.ts, generateContracts.ts etc.)  
 **Verantwortlich:** Fero / Selinova-Team  
 
 ---
@@ -26,7 +26,7 @@ Wir wechseln von der **Entwicklungs-/Prototypen-Phase** in den **produktionsreif
 - Assets: Mindestens 25 live + standardisierter Onboarding-Prozess für neue Verkäufer
 - Technisch: Lighthouse ≥ 90 (Performance, Accessibility, Best Practices, SEO), 99,5 % Uptime
 
-Der Roadmap ist **1:1 realitätsgetreu** mit dem aktuellen Projektstand (18 Demos in public/demos + dist, 20 Listings inkl. AETHER Music Studio + Pizza-Wheel + AssetMarketplace-Plattform, hochindividualisierte Verträge mit Preiskalkulation, lokaler Storage, Admin mit Rollen, Kampagne -75 % bis 01.09.2026, statische Prototypen in designs/, Logo-Integration überall).
+Der Roadmap ist **1:1 realitätsgetreu** mit dem aktuellen Projektstand (18 Demos in public/demos + dist, 20 Listings inkl. AETHER Music Studio + Pizza-Wheel + AssetMarketplace-Plattform, hochindividualisierte Verträge mit Preiskalkulation, lokaler Storage, Admin mit Rollen, Kampagne -75 % bis 01.09.2026, statische Prototypen in static/, Logo-Integration überall).
 
 ---
 
@@ -51,10 +51,10 @@ Der Roadmap ist **1:1 realitätsgetreu** mit dem aktuellen Projektstand (18 Demo
   - Beispiele: premium-ecommerce-fashion.html (Cart, Admin, Checkout), donero-preview.html (Wheel-Selector, Loyalty, Multi-Filial), **aether-music-studio.html** (neu: MP3-Upload, Cover, Full Player mit Progress/Queue/Volume, Playlists, Studio-Management, Analytics, Artist-Profile – alles lokal persistent).
   - Jede Demo = "eigenes Erlebnis" + internes Admin/CRUD für den Käufer (Sovereignty).
 
-- **Statische Prototypen (designs/):** 
+- **Statische Prototypen (static/):** 
   - 16 unterseiteN.html (Detailseiten mit Unterlagen-&-Verträge-Sektion, teilweise aktualisiert mit Preisen + "spezifisch für dieses Angebot").
   - index.html / mainboard.html / kampange.html / admin-*.html (mit Logo, Login-Gate fero/selina, Contract-Links zu exakten PDF-Namen).
-  - Logo kopiert (designs/ + designs/images/).
+  - Logo kopiert (static/ + static/images/).
 
 - **Weiteres:**
   - Branding & Stammdaten: SELINOVA-TECH Medien Architektur E.U., Wien-1020 Engerthstrasse, support@selinova-tech.at überall (Header, Footer, PDF-Letterhead/Footer).
@@ -115,13 +115,13 @@ Der Roadmap ist **1:1 realitätsgetreu** mit dem aktuellen Projektstand (18 Demo
   - LAUNCH_ROADMAP.md (dieses Dokument selbst).
 - Ergänze fehlende Bankverbindungsdaten überall (Header/Footer/PDFs/Verträge) – User liefert Daten.
 - Accessibility & kleine Polish: ARIA-Labels, Keyboard-Shortcuts im Player, Error-Boundaries.
-- Update statische designs/ (unterseiten) wo nötig für neue Assets (z. B. DÖNERO/Pizza/AETHER in Kampagne & Links).
+- Update statische static/ (unterseiten) wo nötig für neue Assets (z. B. DÖNERO/Pizza/AETHER in Kampagne & Links).
 - Erstelle **standardisierten "Asset Upload & Onboarding Process"** (Markdown-Checklist) – exakt nach dem Muster, wie AETHER + Pizza-Wheel + AssetMarketplace hinzugefügt wurden:
   1. Neues sovereign Demo-HTML in public/demos/ (full features + localStorage).
   2. Eintrag in src/data/listings.ts (id, slug, title, fullDesc mit Metrics/Tech, price, premiumDomain, images).
   3. Update ListingDetail.tsx demoMap.
   4. Optional: Eintrag in generateContracts (spezifische Beschreibung/Handover).
-  5. Update designs/unterseiteN.html (falls gewünscht) + PDF-Namen.
+  5. Update static/unterseiteN.html (falls gewünscht) + PDF-Namen.
   6. Test + Screenshot für Kampagne.
 - Deliverable: Git-Commit "Phase 1 – Hardened & Audited 1:1", Test-Report (Markdown mit Screenshots), aktualisierte Docs.
 
@@ -229,7 +229,7 @@ Der Roadmap ist **1:1 realitätsgetreu** mit dem aktuellen Projektstand (18 Demo
 - Rechtliche Haftung auf Verträgen → Anwalt-Review + Disclaimer "keine individuelle Beratung".
 - Keine echten Zahlungen → Starte mit "Inquiry + manuelle Abwicklung", integriere Stripe parallel.
 - Wenig Traffic → Fokus auf organisch (SEO + Content) + kleines Paid + persönliches Netzwerk.
-- Technische Ausfälle → Vercel + Monitoring + Fallback auf statische designs/.
+- Technische Ausfälle → Vercel + Monitoring + Fallback auf statische static/.
 - Verkäufer-Onboarding langsam → Starkes Seller-Formular + "Asset Upload Checklist" + persönliche Betreuung der ersten 5.
 
 ---
@@ -242,7 +242,7 @@ Dieser standardisierte Prozess stellt sicher, dass **jeder neue Upload** (wie AE
 2. **Listing eintragen** (src/data/listings.ts): Alle Felder + premiumDomain + domainIncludedNote.
 3. **Preview-Link** (src/pages/ListingDetail.tsx → demoMap).
 4. **Verträge** (falls nötig): Erweiterung in generateContracts.ts mit spezifischer Beschreibung/Handover-Items.
-5. **Statisch** (optional): designs/unterseiteN.html + aktualisierte Contract-Links.
+5. **Statisch** (optional): static/unterseiteN.html + aktualisierte Contract-Links.
 6. **Test & Kampagne:** Manuell testen, Screenshot, ggf. in kampange.html eintragen.
 7. **Docs updaten:** PROJECT_SUMMARY.md, README, diese Roadmap.
 
@@ -268,14 +268,14 @@ Dieser standardisierte Prozess stellt sicher, dass **jeder neue Upload** (wie AE
 
 ---
 
-*Erstellt mit 1:1-Übereinstimmung zum aktuellen Projektstand (18 Demos, 20 Listings, individualisierte Preise & Verträge, lokaler Store, AETHER-Upload als Referenz). Demo-Funktionen in Unterseiten 1-16 entfernt ( "Demo anfragen" -> "Anfrage senden", demo.de Referenzen gefixt). Formulare jetzt funktional mit mailto (sorgfältig arbeitend). Individuelle SVG-Logos für alle 16 Unterseiten in designs/logos/ erstellt (unterschiedlich, professionell). Rechtliche Impressum + DSGVO-Sektionen für alle Unterseiten hinzugefügt und optimiert (spezifisch pro Projekt, mit Domain wo anwendbar). Formulare verbessert, Buttons funktionsfähig, fehlende Zeichen/Links korrigiert. Full-Stack-Readiness für statische Unterseiten: funktionelle JS-Formulare, lokale Simulation. Bilder/Logos: SVG pro Unterseite (einzigartig für Ecom, SaaS, Blog, Fitness, Immo, Job, Reise, E-Learn, Vers, Crypto etc.). Videos: Platzhalter-Sektionen mit CSS-Animationen für "produktionsreife CGI Werbevideos" (realistic product viz mit Effekten) hinzugefügt in relevanten Unterseiten (Beschreibung der Effekte für jedes). Alle Dateien sorgfältig geprüft und angepasst.*
+*Erstellt mit 1:1-Übereinstimmung zum aktuellen Projektstand (18 Demos, 20 Listings, individualisierte Preise & Verträge, lokaler Store, AETHER-Upload als Referenz). Demo-Funktionen in Unterseiten 1-16 entfernt ( "Demo anfragen" -> "Anfrage senden", demo.de Referenzen gefixt). Formulare jetzt funktional mit mailto (sorgfältig arbeitend). Individuelle SVG-Logos für alle 16 Unterseiten in static/logos/ erstellt (unterschiedlich, professionell). Rechtliche Impressum + DSGVO-Sektionen für alle Unterseiten hinzugefügt und optimiert (spezifisch pro Projekt, mit Domain wo anwendbar). Formulare verbessert, Buttons funktionsfähig, fehlende Zeichen/Links korrigiert. Full-Stack-Readiness für statische Unterseiten: funktionelle JS-Formulare, lokale Simulation. Bilder/Logos: SVG pro Unterseite (einzigartig für Ecom, SaaS, Blog, Fitness, Immo, Job, Reise, E-Learn, Vers, Crypto etc.). Videos: Platzhalter-Sektionen mit CSS-Animationen für "produktionsreife CGI Werbevideos" (realistic product viz mit Effekten) hinzugefügt in relevanten Unterseiten (Beschreibung der Effekte für jedes). Alle Dateien sorgfältig geprüft und angepasst.*
 
 **Nächster Schritt:** Bestätige "Starte Phase 1" – dann arbeiten wir die konkreten Tasks ab (mit Checklisten, Code-Änderungen, Commits). DNS Configs am Schluss.
 
 **Zusätzlich für Visitenkarten + QR (Launch-Ready):**
-- `designs/qr-code.svg` – fertiger QR-Code (Vektor, scannt auf https://assetmarkt.at/angebote-qr)
-- `designs/angebote-qr-selector.html` – interaktive Selector-Seite: Scan → schönes zentriertes Fenster/Popup mit **allen 16 Unterseiten** (Name + Domain + Preis). Ein Klick leitet direkt zur jeweiligen Seite/Domain weiter. Voll mobil-optimiert (sieht aus wie eine App).
-- `designs/visitenkarte.html` – komplette Visitenkarten-Vorlage (Vorder- + Rückseite im realen 90×55 mm Format). QR prominent platziert. Mit Logo, Kontaktdaten, Erklärung des Flows. Direkt druckbar oder als Template für Grafik-Programm nutzbar.
+- `static/qr-code.svg` – fertiger QR-Code (Vektor, scannt auf https://assetmarkt.at/angebote-qr)
+- `static/angebote-qr-selector.html` – interaktive Selector-Seite: Scan → schönes zentriertes Fenster/Popup mit **allen 16 Unterseiten** (Name + Domain + Preis). Ein Klick leitet direkt zur jeweiligen Seite/Domain weiter. Voll mobil-optimiert (sieht aus wie eine App).
+- `static/visitenkarte.html` – komplette Visitenkarten-Vorlage (Vorder- + Rückseite im realen 90×55 mm Format). QR prominent platziert. Mit Logo, Kontaktdaten, Erklärung des Flows. Direkt druckbar oder als Template für Grafik-Programm nutzbar.
 
 ---
 
@@ -285,13 +285,13 @@ Dieser standardisierte Prozess stellt sicher, dass **jeder neue Upload** (wie AE
 
 **Empfohlener Hosting für 24H-Launch (statisch + einfach):**
 - **Netlify** oder **Vercel** (beide free für custom domain, gut für HTML + SPA).
-- Deploy die **designs/** Ordner-Inhalte als statische Site (index.html als Root für selinova-tech.at).
+- Deploy die **static/** Ordner-Inhalte als statische Site (index.html als Root für selinova-tech.at).
 - Oder deploy den **dist/** Ordner der React App (npm run build) als SPA (besser für interaktiven Marktplatz mit Admin etc.).
 
 **Schritt-für-Schritt DNS Setup (nach Deploy):**
 
 1. **Deploy zuerst:**
-   - Für statisch (designs/ als index.html Landing für alle Unterseiten-Links):
+   - Für statisch (static/ als index.html Landing für alle Unterseiten-Links):
      - Netlify: Drag & Drop den `designs` Ordner hoch (oder Git connect).
      - Vercel: Import Git Repo, Root Directory `designs`, Output `designs`.
    - Für React (empfohlen für full Features):
@@ -326,7 +326,7 @@ Dieser standardisierte Prozess stellt sicher, dass **jeder neue Upload** (wie AE
    - Für SPA (React): Stelle sicher, dass der Host "SPA Mode" oder Rewrite auf /index.html hat (bei Vercel/Netlify default für SPA Deploys).
 
 **Wichtige Updates im Code (bereits größtenteils erledigt):**
-- Alle Links/Meta in designs/*.html jetzt auf selinova-tech.at (keine .at.at mehr).
+- Alle Links/Meta in static/*.html jetzt auf selinova-tech.at (keine .at.at mehr).
 - Für per-Asset Domains (z.B. shop-fashion.co.at): Diese separat im Registrar auf die jeweilige statische Unterseite oder spezifische Deploy mappen.
 - In React (wenn als Main): Keine absoluten Links nötig, relative /angebot/... funktionieren.
 - Füge in Footer/Header der index.html explizit "selinova-tech.at" als aktuelle Domain ein (falls noch nicht).
@@ -344,7 +344,7 @@ Dieser standardisierte Prozess stellt sicher, dass **jeder neue Upload** (wie AE
 
 DNS Configs jetzt aktiv – der Rest der Roadmap (Deploy, Test) folgt. Wir sind ready für Launch! 
 
-Falls du die index.html (designs/index.html) als reinen statischen Mainboard für selinova-tech.at hosten willst: Deploy nur designs/ Ordner, und verlinke von dort zu den einzelnen Unterseiten-HTMLs oder den Domains. 
+Falls du die index.html (static/index.html) als reinen statischen Mainboard für selinova-tech.at hosten willst: Deploy nur static/ Ordner, und verlinke von dort zu den einzelnen Unterseiten-HTMLs oder den Domains. 
 
 Sag, was als Nächstes (z.B. spezifische Deploy-Anleitung für Netlify).
 

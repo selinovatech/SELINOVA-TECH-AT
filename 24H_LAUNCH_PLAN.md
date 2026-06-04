@@ -4,7 +4,7 @@
 
 **Voraussetzungen (aktueller Stand - 1:1 mit Upload):**
 - React App (Vite) mit 20+ Listings, Admin, Kampagne, individualisierte Verträge (Preise kalkuliert, per-Asset Klauseln), Live-Demos (18 in public/demos inkl. aether-music-studio).
-- Statische Prototypen in designs/ (16 unterseite*.html + index, kampange, admin).
+- Statische Prototypen in static/ (16 unterseite*.html + index, kampange, admin).
 - Gekaufte Domains (User hat diese):
   - immobilien-portal.co.at → Unterseite 9 (Immobilien-Portal #I4410)
   - versicherungs-vergleich.co.at → Unterseite 15 (Vergleichsportal #O1078)
@@ -34,7 +34,7 @@
 ### Stunde 0-1: Setup & Plan Review (Jetzt)
 - Lies diese Datei komplett.
 - Öffne alle relevanten Dateien in Editor.
-- Erstelle Backups: Kopiere `designs/` Ordner nach `designs/backup-24h/`.
+- Erstelle Backups: Kopiere `static/` Ordner nach `static/backup-24h/`.
 - Starte Dev Server: `npm run dev` (zum Testen).
 - Baue frisch: `npm run build` (um dist/ aktuell zu haben).
 - Sammle alle gekauften Domain-Login-Daten (Registrar).
@@ -46,7 +46,7 @@
 - unterseite9.html (immobilien-portal.co.at): Title, Unterlagen und Note aktualisiert.
 - unterseite15.html (versicherungs-vergleich.co.at): Title und Unterlagen aktualisiert.
 - unterseite8.html (elearning-plattform.at): Title und Unterlagen aktualisiert.
-- designs/index.html: Title auf assetmarkt.at umgestellt für Haupt-Marktplatz.
+- static/index.html: Title auf assetmarkt.at umgestellt für Haupt-Marktplatz.
 - Weitere Unterseiten mit gekauften Domains (2,10,13,14,16 etc.) können analog in <1h pro Datei aktualisiert werden – sage welche als Nächstes.
 - React Listings bereits mit premiumDomain für die meisten (shop-fashion.co.at, immobilien-portal.co.at, jobboard.co.at, elearning-plattform.at, cityguides.at, fitnessapp.at, versicherungs-vergleich.co.at, cryptoportal.at, projektmanagement-saas.at, doner-app.at, pizza-app.at, assetmarkt.at).
 - PDFs: User sollte frische aus dem Admin generieren (Namen mit -ID.pdf z.B. Kaufvertrag-I4410.pdf) und zusammen mit den HTMLs hochladen.
@@ -90,7 +90,7 @@ Für **jede** Unterseite mit Domain (und Main):
 - Update Footer: Füge Domain hinzu, "Powered by SELINOVA-TECH | [domain]".
 - Update alle Kontakt-Buttons / mailto zu support@selinova-tech.at (bleibt zentral).
 - Für DÖNERO/Pizza (keine klassische unterseite): Erstelle minimale Landing-HTMLs oder verweise auf React.
-- Für assetmarkt.at: Mache designs/index.html oder eine neue main als Landing für den Marktplatz.
+- Für assetmarkt.at: Mache static/index.html oder eine neue main als Landing für den Marktplatz.
 
 **Konkrete Zuordnungen (1:1):**
 - unterseite1.html → shop-fashion.co.at (E-Commerce Fashion)
@@ -116,13 +116,13 @@ Für **jede** Unterseite mit Domain (und Main):
 - Für neue Angebote (DÖNERO, Pizza, AETHER): Stelle sicher, dass Demos in public/demos/ und dist/ sind.
 - Füge in React Mainboard/Kampagne Hinweise auf die neuen Domains ein (z.B. "Jetzt auch auf immobilien-portal.co.at verfügbar").
 - Baue: `npm run build` – kopiere dist/ Inhalte bereit für Upload.
-- Füge Impressum/Datenschutz minimal hinzu (kopiere aus designs/ oder erstelle simple Seite).
+- Füge Impressum/Datenschutz minimal hinzu (kopiere aus static/ oder erstelle simple Seite).
 
 **Deliverable:** React App buildet clean, alle Demos laufen, Listings haben korrekte premiumDomains, Verträge referenzieren Domains wo relevant.
 
 ### Stunde 7-10: Verträge, PDFs & Dokumente updaten
 - Generiere frische PDFs für die Assets mit Domains (aus Admin oder direkt).
-- Kopiere die PDFs in designs/ (für statische Unterseiten) und in einen "assets/pdfs/" Ordner für Hosting.
+- Kopiere die PDFs in static/ (für statische Unterseiten) und in einen "assets/pdfs/" Ordner für Hosting.
 - Update in allen unterseiten.html die <a href="Kaufvertrag-..."> zu exakten Dateinamen (mit korrektem -ID.pdf).
 - Füge in Verträge-Sektionen: "Domain-Transfer: [domain] ist im Kaufvertrag §4 explizit als Übergabegegenstand aufgeführt."
 - Für React: Die generateContracts.ts erwähnt bereits premiumDomain in Verträgen.
@@ -131,7 +131,7 @@ Für **jede** Unterseite mit Domain (und Main):
 
 ### Stunde 10-14: Hosting & Domain Setup Vorbereitung (DNS & Upload)
 - **Empfohlene Hosting für 24H (einfach & günstig):**
-  - Netlify (kostenlos, Drag & Drop): Lade den gesamten `designs/` Ordner hoch für die statischen Unterseiten (jede Unterseite kann als eigene Site oder mit Rewrites).
+  - Netlify (kostenlos, Drag & Drop): Lade den gesamten `static/` Ordner hoch für die statischen Unterseiten (jede Unterseite kann als eigene Site oder mit Rewrites).
   - Vercel für die React App (beste für Vite).
   - Für einzelne Domains: Auf Netlify "Add custom domain" für jede (z.B. immobilien-portal.co.at → spezifischer Unterordner oder separate Sites).
 
@@ -145,7 +145,7 @@ Für **jede** Unterseite mit Domain (und Main):
 - **Upload Plan:**
   - React App: Deploy zu Vercel → vercel.com (verlinke mit assetmarkt.at als Custom Domain).
   - Statische Unterseiten: 
-    - Option 1 (einfach): Eine große Netlify Site mit allen designs/ → Unterseiten als /unterseite1 etc., aber für Root-Domain: Verwende Netlify Rewrites pro Domain.
+    - Option 1 (einfach): Eine große Netlify Site mit allen static/ → Unterseiten als /unterseite1 etc., aber für Root-Domain: Verwende Netlify Rewrites pro Domain.
     - Option 2 (besser für 24H): Für jede Domain eine eigene kleine Netlify Site (kopiere nur die eine unterseite.html + benötigte Assets wie Logo, PDFs in einen Mini-Ordner).
   - PDFs: Lade alle generierten PDFs hoch in den jeweiligen Site-Root.
   - Demos: Bleiben auf der Haupt-React-Domain (z.B. selinova-tech.at/demos/...) oder separat hosten.
@@ -163,7 +163,7 @@ Für **jede** Unterseite mit Domain (und Main):
 - Teste React App mit neuen Domains in Listings (Karten zeigen "Premium Domain inklusive").
 - Teste Verträge-Generierung für ein Asset mit Domain (soll Domain in §1/§4 erwähnen).
 - Füge in alle relevanten Footer/Header: "Diese Seite ist Teil von SELINOVA-TECH | [domain] ist exklusiv für dieses Asset".
-- Für Main (assetmarkt.at): Mache designs/index.html oder designs/mainboard.html zur Landing mit Links zu den Unterseiten-Domains.
+- Für Main (assetmarkt.at): Mache static/index.html oder static/mainboard.html zur Landing mit Links zu den Unterseiten-Domains.
 - Update kampange.html mit den neuen Domains.
 
 **Deliverable:** Alle Dateien lokal "launch ready" (keine Broken Links, korrekte Domains überall).
@@ -207,7 +207,7 @@ Für immobilien-portal.co.at (Netlify Beispiel):
 
 ## Nächste Aktion von mir (als AI)
 
-Ich werde **sofort** anfangen, die relevanten designs/unterseite*.html Dateien mit den Domains zu updaten (Title, Meta, Verträge-Sektion, Footer).
+Ich werde **sofort** anfangen, die relevanten static/unterseite*.html Dateien mit den Domains zu updaten (Title, Meta, Verträge-Sektion, Footer).
 
 Sage mir die Reihenfolge oder "update alle mit Domains" – ich fange mit den gekauften an.
 
