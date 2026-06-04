@@ -1,14 +1,17 @@
 import { useState, useMemo } from 'react';
-import { listings } from '../data/listings';
+import { Link } from 'react-router-dom';
 import { ListingType, ListingSource } from '../types/listing';
 import ListingCard from '../components/ListingCard';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { useListings } from '../lib/api';
 
 const ALL_TYPES: ListingType[] = ['sell', 'rent'];
 const ALL_SOURCES: ListingSource[] = ['Flippa', 'Sedo', 'Empire Flippers', 'MicroAcquire', 'BizBuySell', 'FE International', 'Direct'];
 
 export default function Mainboard() {
+  const { listings } = useListings();
+
   const [query, setQuery] = useState('');
   const [activeTypes, setActiveTypes] = useState<ListingType[]>([]);
   const [activeSources, setActiveSources] = useState<ListingSource[]>([]);
@@ -81,7 +84,7 @@ export default function Mainboard() {
       {/* HERO */}
       <div className="nm-hero">
         <div className="nm-hero-tag">
-          <span>⬡</span> 16 geprüfte Angebote · GDPR konform
+          <span>⬡</span> 17 geprüfte Angebote · GDPR konform
         </div>
         <h1>
           Webseiten <span>kaufen &amp; mieten</span><br />auf einem Marktplatz
@@ -90,6 +93,21 @@ export default function Mainboard() {
           E-Commerce, SaaS, Blogs, Apps – direkt von geprüften Sellern. 
           Sofort verfügbar, mit Vertrag und Support.
         </p>
+
+        {/* Campaign Promo Banner */}
+        <Link to="/kampange" style={{ 
+          display: 'inline-block', 
+          marginTop: '12px', 
+          background: 'linear-gradient(90deg, #f59e0b, #ef4444)', 
+          color: 'white', 
+          padding: '10px 24px', 
+          borderRadius: '8px', 
+          fontWeight: 700, 
+          fontSize: '14px',
+          textDecoration: 'none'
+        }}>
+          🔥 SOMMER AUFARBEITUNGS ANGEBOT – JETZT -75% AUF ALLE ANGEBOTE BIS 01.09.2026
+        </Link>
 
         <div className="hero-stats" style={{ display: 'flex', justifyContent: 'center', gap: 48, marginTop: 40 }}>
           <div className="h-stat">
@@ -170,7 +188,7 @@ export default function Mainboard() {
           <span className="nm-section-title">{filtered.length} Angebote</span>
           <span className="ml-3 text-[var(--t3)] text-sm">geprüft &amp; bereit zum Transfer</span>
         </div>
-        <div className="text-xs text-[var(--t3)] font-mono">NEXUSMARKET · LIVE</div>
+        <div className="text-xs text-[var(--t3)] font-mono">SELINOVA-TECH · LIVE</div>
       </div>
 
       <div className="nm-listings">

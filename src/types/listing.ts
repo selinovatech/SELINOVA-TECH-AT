@@ -22,6 +22,9 @@ export interface Listing {
   icon: string;         // emoji or short label
   category: string;
   contractReady?: boolean;
+  images?: string[]; // paths like '/images/offers/donero-xxx.jpg' for gallery/screenshots
+  premiumDomain?: string;     // e.g. "immobilien-portal.co.at" – branded premium domain included with the asset
+  domainIncludedNote?: string; // optional short note like "Inkl. Domain-Transfer"
 }
 
 export interface ListingFilter {

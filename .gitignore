@@ -36,3 +36,17 @@ next-env.d.ts
 !.vscode/extensions.json
 
 .vercel
+
+# Generated runtime artifacts - NEVER commit (jsPDF contracts, temp)
+*.pdf
+*.exe
+*.msi
+*.zip
+Angebotsblatt-*.pdf
+Kaufvertrag-*.pdf
+Mietvertrag-*.pdf
+NDA-*.pdf
+Uebergabeprotokoll-*.pdf
+
+# Build caches
+*.tsbuildinfo

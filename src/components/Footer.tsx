@@ -3,7 +3,7 @@ export default function Footer() {
     <>
       <footer className="nm-footer">
         <div className="nm-foot-col">
-          <h4>NexusMarket</h4>
+          <img src="/images/selinova-gate-logo.png" alt="SELINOVA-TECH" style={{ height: '28px', width: 'auto', marginBottom: '8px' }} />
           <a href="#">Über uns</a>
           <a href="#">Wie es funktioniert</a>
           <a href="#">Preise</a>
@@ -25,13 +25,13 @@ export default function Footer() {
         </div>
         <div className="nm-foot-col">
           <h4>Kontakt</h4>
-          <a href="mailto:info@nexusmarket.de">info@nexusmarket.de</a>
-          <a href="#">+49 30 12345678</a>
-          <a href="#">Support Chat</a>
+          <a href="mailto:support@selinova-tech.at">support@selinova-tech.at</a>
+          <a href="tel:+4312125867344">+43 1 212 58 67 344</a>
+          <a href="#">Engerthstrasse 1020 Wien</a>
         </div>
       </footer>
       <div className="nm-foot-bottom">
-        © 2024 NEXUSMARKET GMBH · ALLE ANGEBOTE GEPRÜFT · GDPR KONFORM · IMPRESSUM
+        © 2026 SELINOVA-TECH Medien Architektur E.U · Wien, Österreich · ALLE ANGEBOTE GEPRÜFT · GDPR KONFORM · IMPRESSUM
       </div>
     </>
   );

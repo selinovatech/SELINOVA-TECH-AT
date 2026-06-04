@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Listing } from '../types/listing';
+import ContactModal from './ContactModal';
 
 interface ListingCardProps {
   listing: Listing;
@@ -17,11 +19,26 @@ const typeBadge: Record<string, { label: string; cls: string }> = {
 };
 
 export default function ListingCard({ listing }: ListingCardProps) {
+  const [showContact, setShowContact] = useState(false);
   const typeInfo = typeBadge[listing.type];
-  const priceColor = listing.type === 'sell' ? 'var(--a3)' : 'var(--a1)';
+  const discountedPrice = Math.round(listing.price * 0.25);
 
   return (
     <div className="nm-card">
+      {/* Campaign Banner - SOMMER AUFARBEITUNGS ANGEBOT -75% */}
+      <div style={{
+        background: 'linear-gradient(90deg, #f59e0b, #ef4444)',
+        color: 'white',
+        padding: '4px 8px',
+        fontSize: '10px',
+        fontWeight: 'bold',
+        textAlign: 'center',
+        borderTopLeftRadius: '12px',
+        borderTopRightRadius: '12px',
+        letterSpacing: '0.5px'
+      }}>
+        SOMMER AUFARBEITUNGS ANGEBOT -75% bis 01.09.2026 • solange Vorrat reicht
+      </div>
       <div className="nm-card-header">
         <div>
           <div className="nm-card-source">
@@ -53,6 +70,15 @@ export default function ListingCard({ listing }: ListingCardProps) {
         </div>
       </div>
 
+      {listing.images && listing.images.length > 0 && (
+        <div className="px-4 pt-2">
+          <img 
+            src={listing.images[0]} 
+            alt={listing.title} 
+            className="w-full h-32 object-cover rounded-lg border border-[var(--border)]"
+          />
+        </div>
+      )}
       <div className="nm-card-body">
         <div className="nm-card-desc">{listing.shortDesc}</div>
 
@@ -61,6 +87,24 @@ export default function ListingCard({ listing }: ListingCardProps) {
             <span key={i} className="nm-tech-tag">{t}</span>
           ))}
         </div>
+
+        {listing.premiumDomain && (
+          <div style={{
+            marginTop: '6px',
+            padding: '4px 8px',
+            background: 'rgba(16,185,129,0.1)',
+            border: '1px solid rgba(16,185,129,0.3)',
+            borderRadius: '6px',
+            fontSize: '0.72rem',
+            color: '#10b981',
+            fontWeight: 600,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px'
+          }}>
+            🌐 PREMIUM DOMAIN INKLUSIVE: <strong>{listing.premiumDomain}</strong>
+          </div>
+        )}
 
         <div className="nm-card-meta">
           {listing.monthlyRevenue && (
@@ -102,13 +146,22 @@ export default function ListingCard({ listing }: ListingCardProps) {
 
       <div className="nm-card-footer">
         <div>
-          <div className="nm-price-main" style={{ color: priceColor }}>
+          {/* Campaign pricing with -75% */}
+          <div style={{ textDecoration: 'line-through', color: '#888', fontSize: '0.75em' }}>
             {listing.type === 'rent' ? (
-              <>€{listing.price}<span style={{ fontSize: '.75rem', fontWeight: 400 }}>/Mo</span></>
+              <>€{listing.price}<span style={{ fontSize: '.65rem', fontWeight: 400 }}>/Mo</span></>
             ) : (
               <>€{listing.price.toLocaleString('de-DE')}</>
             )}
           </div>
+          <div className="nm-price-main" style={{ color: '#10b981', fontSize: '1.1em' }}>
+            {listing.type === 'rent' ? (
+              <>€{discountedPrice}<span style={{ fontSize: '.75rem', fontWeight: 400 }}>/Mo</span></>
+            ) : (
+              <>€{discountedPrice.toLocaleString('de-DE')}</>
+            )}
+          </div>
+          <div className="nm-price-sub" style={{ color: '#f59e0b', fontWeight: 'bold' }}>-75% SOMMER ANGEBOT</div>
           <div className="nm-price-sub">{listing.priceNote}</div>
         </div>
 
@@ -121,11 +174,17 @@ export default function ListingCard({ listing }: ListingCardProps) {
           </Link>
           <button 
             className="nm-card-btn nm-card-btn-primary"
-            onClick={() => alert(`Kontakt für #${listing.id} – (Demo)`)}
+            onClick={() => setShowContact(true)}
           >
             Kontakt
           </button>
         </div>
+
+        <ContactModal 
+          listing={listing} 
+          isOpen={showContact} 
+          onClose={() => setShowContact(false)} 
+        />
       </div>
     </div>
   );
