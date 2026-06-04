@@ -31,7 +31,7 @@ npm run dev
 
 - `/` → Mainboard mit Filtern & Suche
 - `/angebot/:slug` → Detailansicht eines Angebots
-- `/admin` → Admin-Dashboard (mit Tabellen, CRUD-Demo)
+- `/admin` → Admin-Dashboard (mit Tabellen, CRUD, Anfragen, Verträge)
 
 ## Projektstruktur
 
