@@ -1,24 +1,54 @@
-node_modules
-.pnp
-.pnp.js
-coverage
-dist
-build
-.DS_Store
-*.pem
+# Vercel Ignore Configuration
+# DO NOT ignore media files - they are needed for deployment!
+
+# Version Control
+.git
+.gitignore
+.gitattributes
+
+# Development
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.env*.local
-.env
-.idea
+
+# Dependencies (will be reinstalled)
+node_modules
+
+# Build output (temporary, will be rebuilt)
+dist
+.next
+out
+build
+
+# IDE & Editor
 .vscode
-*.tsbuildinfo
-next-env.d.ts
-.vercel
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+.env*.local
 
-# Only ignore truly huge binaries we don't need on deploy
-*.exe
-*.msi
+# Testing
+coverage
+.nyc_output
+jest.config.js
 
-# Note: images, svgs, pngs, jpgs, logos MUST be included for the site to work (logos, offer previews, visitenkarten)
+# Documentation (keep these for reference, but not executed)
+*.md
+LAUNCH_ROADMAP.md
+24H_LAUNCH_PLAN.md
+PROJECT_SUMMARY.md
+
+# Keep everything else including:
+# - designs/
+# - public/
+# - src/
+# - *.html files
+# - images/ (all formats: .png, .jpg, .gif, .webp, .svg)
+# - logos/
+# - all media assets
