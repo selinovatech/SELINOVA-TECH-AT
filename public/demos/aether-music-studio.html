@@ -455,13 +455,15 @@
                 </div>
 
                 <div>
-                  <div class="border border-dashed border-zinc-600 rounded-3xl p-5 text-center h-full flex flex-col justify-center">
+                  <div id="drop-zone"
+                       class="border border-dashed border-zinc-600 hover:border-indigo-400 transition-colors rounded-3xl p-5 text-center h-full flex flex-col justify-center bg-zinc-950/50">
                     <label class="cursor-pointer block">
-                      <input type="file" id="upload-audio" accept="audio/mp3,audio/mpeg" class="hidden">
+                      <input type="file" id="upload-audio" accept="audio/mp3,audio/mpeg,audio/wav" class="hidden">
                       <div class="flex flex-col items-center">
                         <i class="fa-solid fa-file-audio text-4xl text-zinc-400 mb-3"></i>
-                        <div class="font-semibold">Drop MP3 here or click to upload</div>
+                        <div class="font-semibold">Drop MP3 / WAV here or click</div>
                         <div id="audio-filename" class="text-emerald-400 text-xs mt-1 font-mono"></div>
+                        <div class="text-[10px] text-zinc-500 mt-1">Real audio will play in this preview</div>
                       </div>
                     </label>
                   </div>
@@ -636,6 +638,18 @@
     <span id="toast-text"></span>
   </div>
 
+  <!-- Queue Modal -->
+  <div id="queue-modal" onclick="if (event.target.id === 'queue-modal') toggleQueue()" class="hidden fixed inset-0 bg-black/70 z-[80] flex items-end lg:items-center justify-center">
+    <div onclick="event.stopImmediatePropagation()" class="glass w-full max-w-lg lg:mx-4 lg:rounded-3xl border border-zinc-700 rounded-t-3xl p-5 max-h-[70vh] overflow-auto">
+      <div class="flex items-center justify-between mb-3">
+        <div class="font-semibold flex items-center gap-x-2"><i class="fa-solid fa-list"></i> <span>Play Queue</span></div>
+        <button onclick="toggleQueue()" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div id="queue-list" class="space-y-1 text-sm"></div>
+      <div class="mt-4 text-[10px] text-zinc-500">Queue is session-only in this preview. Add tracks from Library or Playlists.</div>
+    </div>
+  </div>
+
   <script>
     // Tailwind script
     function initTailwind() {
@@ -678,104 +692,208 @@
     function seedDemoData() {
       if (tracks.length > 0) return;
 
-      // Create demo tracks with generated simple audio using Web Audio (for demo purposes)
+      // Premium demo catalog – realistic for a successful independent artist platform preview
       const demoTracks = [
         {
-          id: 't1',
-          title: "Midnight Drive",
-          album: "Nocturne",
-          genre: "Electronic",
-          duration: 224,
-          plays: 124800,
-          uploadedAt: "2025-11-12",
-          cover: "https://picsum.photos/id/1015/300/300",
-          audioData: null // Will be generated
+          id: 't1', title: "Midnight Drive", album: "Nocturne", genre: "Electronic",
+          duration: 224, plays: 284300, uploadedAt: "2025-11-12",
+          cover: "https://picsum.photos/id/1015/300/300", audioData: null, isDemo: true
         },
         {
-          id: 't2',
-          title: "Echo Chamber",
-          album: "Nocturne",
-          genre: "Ambient",
-          duration: 318,
-          plays: 89200,
-          uploadedAt: "2025-10-03",
-          cover: "https://picsum.photos/id/160/300/300",
-          audioData: null
+          id: 't2', title: "Echo Chamber", album: "Nocturne", genre: "Ambient",
+          duration: 318, plays: 176900, uploadedAt: "2025-10-03",
+          cover: "https://picsum.photos/id/160/300/300", audioData: null, isDemo: true
         },
         {
-          id: 't3',
-          title: "Neon Reverie",
-          album: "Luminescence",
-          genre: "Electronic",
-          duration: 187,
-          plays: 201300,
-          uploadedAt: "2025-09-18",
-          cover: "https://picsum.photos/id/201/300/300",
-          audioData: null
+          id: 't3', title: "Neon Reverie", album: "Luminescence", genre: "Electronic",
+          duration: 187, plays: 412700, uploadedAt: "2025-09-18",
+          cover: "https://picsum.photos/id/201/300/300", audioData: null, isDemo: true
+        },
+        {
+          id: 't4', title: "Fractured Light", album: "Luminescence", genre: "Indie",
+          duration: 251, plays: 98300, uploadedAt: "2025-08-22",
+          cover: "https://picsum.photos/id/251/300/300", audioData: null, isDemo: true
+        },
+        {
+          id: 't5', title: "Static Bloom", album: "Singles", genre: "Lo-Fi",
+          duration: 193, plays: 156400, uploadedAt: "2025-07-05",
+          cover: "https://picsum.photos/id/29/300/300", audioData: null, isDemo: true
+        },
+        {
+          id: 't6', title: "Vapor Drift", album: "Nocturne", genre: "Ambient",
+          duration: 274, plays: 67100, uploadedAt: "2025-12-01",
+          cover: "https://picsum.photos/id/180/300/300", audioData: null, isDemo: true
+        },
+        {
+          id: 't7', title: "Pulse Theory", album: "Singles", genre: "Electronic",
+          duration: 208, plays: 329800, uploadedAt: "2025-06-14",
+          cover: "https://picsum.photos/id/133/300/300", audioData: null, isDemo: true
         }
       ];
 
       tracks = demoTracks;
 
-      // Generate simple audio tones for demo (using oscillator)
-      tracks.forEach((track, idx) => {
-        // We will create real playable audio on demand using Web Audio API
-        track.audioData = null; // special flag for generated
-        track.isDemo = true;
+      tracks.forEach(track => {
+        track.audioData = null;
       });
 
-      // Default playlists
+      // Curated playlists
       playlists = [
-        { id: 'p1', name: "Late Night Drives", trackIds: ['t1', 't3'] },
-        { id: 'p2', name: "Ambient Sessions", trackIds: ['t2'] }
+        { id: 'p1', name: "Late Night Drives", trackIds: ['t1', 't3', 't7'] },
+        { id: 'p2', name: "Ambient Sessions", trackIds: ['t2', 't6'] },
+        { id: 'p3', name: "Best of 2025", trackIds: ['t3', 't7', 't1', 't4'] }
       ];
 
       saveToStorage();
     }
 
-    // Generate a nice playable melody using Web Audio API for demo tracks
+    // Generate a much richer, music-like preview sound using layered oscillators + noise
     function createDemoAudio(track) {
       return new Promise((resolve) => {
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const duration = track.duration || 180;
-        
-        const offlineCtx = new OfflineAudioContext(2, duration * 44100, 44100);
-        
-        const oscillator = offlineCtx.createOscillator();
-        const gain = offlineCtx.createGain();
-        const filter = offlineCtx.createBiquadFilter();
-        
-        oscillator.type = track.genre === "Ambient" ? "sine" : "sawtooth";
-        oscillator.frequency.value = track.genre === "Ambient" ? 110 : 220;
-        
-        filter.type = "lowpass";
-        filter.frequency.value = 1800;
-        
-        gain.gain.value = 0.6;
-        
+        const duration = Math.max(60, Math.min(track.duration || 210, 320));
+        const sampleRate = 44100;
+        const offlineCtx = new OfflineAudioContext(2, Math.floor(duration * sampleRate), sampleRate);
+
+        const isAmbient = track.genre === 'Ambient' || track.genre === 'Lo-Fi';
+        const isElectronic = track.genre === 'Electronic';
+
+        // Master gain + compressor
+        const masterGain = offlineCtx.createGain();
+        masterGain.gain.value = 0.75;
         const compressor = offlineCtx.createDynamicsCompressor();
-        
-        oscillator.connect(filter);
-        filter.connect(gain);
-        gain.connect(compressor);
-        compressor.connect(offlineCtx.destination);
-        
-        oscillator.start();
-        
-        // Simple melody pattern
-        setTimeout(() => {
-          oscillator.frequency.setValueAtTime(330, offlineCtx.currentTime);
-        }, 800);
-        
-        setTimeout(() => {
-          oscillator.frequency.setValueAtTime(440, offlineCtx.currentTime);
-        }, 2200);
-        
+        compressor.threshold.value = -18;
+        compressor.knee.value = 8;
+        compressor.ratio.value = 6;
+
+        const finalFilter = offlineCtx.createBiquadFilter();
+        finalFilter.type = 'lowpass';
+        finalFilter.frequency.value = isAmbient ? 2400 : 5200;
+
+        // === Bass layer (low sine/saw) ===
+        const bass = offlineCtx.createOscillator();
+        bass.type = isAmbient ? 'sine' : 'sawtooth';
+        bass.frequency.value = isAmbient ? 55 : 65;
+
+        const bassGain = offlineCtx.createGain();
+        bassGain.gain.value = isAmbient ? 0.55 : 0.7;
+
+        const bassFilter = offlineCtx.createBiquadFilter();
+        bassFilter.type = 'lowpass';
+        bassFilter.frequency.value = 320;
+
+        // === Lead / Pad layer ===
+        const lead = offlineCtx.createOscillator();
+        lead.type = isAmbient ? 'sine' : (isElectronic ? 'square' : 'sawtooth');
+        lead.frequency.value = isAmbient ? 220 : 330;
+
+        const leadGain = offlineCtx.createGain();
+        leadGain.gain.value = isAmbient ? 0.28 : 0.38;
+
+        const leadFilter = offlineCtx.createBiquadFilter();
+        leadFilter.type = 'lowpass';
+        leadFilter.frequency.value = isAmbient ? 1100 : 2100;
+
+        // Simple LFO for movement on lead (ambient especially)
+        const lfo = offlineCtx.createOscillator();
+        lfo.type = 'sine';
+        lfo.frequency.value = isAmbient ? 0.18 : 0.6;
+
+        const lfoGain = offlineCtx.createGain();
+        lfoGain.gain.value = isAmbient ? 18 : 6;
+
+        lfo.connect(lfoGain);
+        lfoGain.connect(lead.frequency);
+
+        // === Noise / percussion layer (for rhythm) ===
+        const noise = offlineCtx.createBufferSource();
+        const noiseBuffer = offlineCtx.createBuffer(1, sampleRate * duration, sampleRate);
+        const noiseData = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < noiseData.length; i++) {
+          noiseData[i] = Math.random() * 2 - 1;
+        }
+        noise.buffer = noiseBuffer;
+
+        const noiseFilter = offlineCtx.createBiquadFilter();
+        noiseFilter.type = 'bandpass';
+        noiseFilter.frequency.value = isAmbient ? 1800 : 4200;
+        noiseFilter.Q.value = isAmbient ? 1.8 : 4.5;
+
+        const noiseGain = offlineCtx.createGain();
+        noiseGain.gain.value = isAmbient ? 0.035 : 0.065;
+
+        // Envelope for noise (soft hi-hat like pulses)
+        const noiseEnv = offlineCtx.createGain();
+        noiseEnv.gain.value = 0.0001;
+
+        // Connect noise chain
+        noise.connect(noiseFilter);
+        noiseFilter.connect(noiseEnv);
+        noiseEnv.connect(noiseGain);
+
+        // === Connect main synth chain ===
+        bass.connect(bassFilter);
+        bassFilter.connect(bassGain);
+
+        lead.connect(leadFilter);
+        leadFilter.connect(leadGain);
+
+        const synthGain = offlineCtx.createGain();
+        bassGain.connect(synthGain);
+        leadGain.connect(synthGain);
+
+        synthGain.connect(finalFilter);
+        noiseGain.connect(finalFilter);
+
+        finalFilter.connect(compressor);
+        compressor.connect(masterGain);
+        masterGain.connect(offlineCtx.destination);
+
+        // Start sources
+        const startTime = offlineCtx.currentTime;
+        bass.start(startTime);
+        lead.start(startTime);
+        lfo.start(startTime);
+        noise.start(startTime);
+
+        // Simple musical "melody" automation (different per genre)
+        const notes = isAmbient 
+          ? [220, 247, 294, 330, 392] 
+          : (isElectronic ? [330, 392, 440, 523, 587] : [294, 330, 392, 440, 494]);
+
+        let t = 0.6;
+        notes.forEach((note, i) => {
+          const when = startTime + t + (i * (isAmbient ? 3.8 : 2.1));
+          if (when < startTime + duration - 1) {
+            lead.frequency.setValueAtTime(note, when);
+            // gentle volume swell
+            leadGain.gain.setValueAtTime(leadGain.gain.value * 0.6, when);
+            leadGain.gain.linearRampToValueAtTime(isAmbient ? 0.28 : 0.38, when + 0.8);
+          }
+          t += 1.6;
+        });
+
+        // Gentle noise pulses every ~1.8s for groove
+        for (let i = 0; i < Math.floor(duration / 1.85); i++) {
+          const pulseTime = startTime + 0.9 + i * 1.85;
+          if (pulseTime < startTime + duration - 0.3) {
+            noiseEnv.gain.setValueAtTime(0.0001, pulseTime);
+            noiseEnv.gain.linearRampToValueAtTime(1.0, pulseTime + 0.04);
+            noiseEnv.gain.linearRampToValueAtTime(0.0001, pulseTime + 0.45);
+          }
+        }
+
+        // Gentle fade out at the end
+        masterGain.gain.setValueAtTime(0.75, startTime + duration - 2.5);
+        masterGain.gain.linearRampToValueAtTime(0.001, startTime + duration - 0.1);
+
         offlineCtx.startRendering().then((renderedBuffer) => {
           const wav = audioBufferToWav(renderedBuffer);
           const blob = new Blob([wav], { type: 'audio/wav' });
           const url = URL.createObjectURL(blob);
           resolve(url);
+        }).catch(() => {
+          // Fallback: very simple tone if rendering fails
+          resolve('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=');
         });
       });
     }
@@ -1366,14 +1484,43 @@
       audioReader.readAsDataURL(audioFile);
     }
 
-    // File name preview
+    // File name preview + drag & drop (premium preview feel)
     function setupUploadListeners() {
       const audioInput = document.getElementById('upload-audio');
+      const dropZone = document.getElementById('drop-zone');
+      const nameEl = document.getElementById('audio-filename');
+
       if (audioInput) {
         audioInput.addEventListener('change', function() {
-          const nameEl = document.getElementById('audio-filename');
           if (this.files[0]) {
             nameEl.textContent = this.files[0].name;
+          }
+        });
+      }
+
+      if (dropZone && audioInput) {
+        ['dragenter', 'dragover'].forEach(evt => {
+          dropZone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            dropZone.classList.add('!border-indigo-400', 'bg-zinc-900');
+          });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+          dropZone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('!border-indigo-400', 'bg-zinc-900');
+          });
+        });
+        dropZone.addEventListener('drop', (e) => {
+          const file = e.dataTransfer.files[0];
+          if (file && (file.type.includes('audio') || file.name.match(/\.(mp3|wav|m4a)$/i))) {
+            // Assign to the hidden input for the existing upload flow
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            audioInput.files = dt.files;
+            nameEl.textContent = file.name;
+          } else {
+            showToast("Please drop a valid MP3 or WAV file");
           }
         });
       }

@@ -2,16 +2,16 @@
 
 Professioneller Marktplatz zum Kaufen und Mieten von Webseiten, SaaS-Produkten, Apps und digitalen Assets (17+ Assets).
 
-**Live-fähig**: React + TypeScript Marketplace + **18 souveräne Standalone-HTML-Demos** (public/demos + designs/) + vollständiges Admin-Panel (geschützt) + dynamische Verträge mit echten Preisen.
+**Live-fähig**: React + TypeScript Marketplace + **18 souveräne Standalone-HTML-Demos** (public/demos) + vollständiges Admin-Panel (geschützt, nicht direkt aus Index verlinkt) + dynamische Verträge mit echten Preisen.
 
 ## Wichtige Features (Launch-Ready)
 
 - React Mainboard + Detailseiten mit Filtern, Kampagne (-75% bis 01.09.2026), Premium-Domain Badges
 - **Vollständige Verträge** (Angebotsblatt, Kaufvertrag, Mietvertrag, NDA, Übergabeprotokoll) — Preise **explizit mit einkalkuliert**, 50/50 Split, asset-spezifische Beschreibungen (kein MUSTER-Text), Wien-Gerichtsstand, DSGVO
 - **18 interaktive Demos** (inkl. AETHER Music Studio mit MP3-Upload, Player, Playlists, Analytics + mobile Bottom-Nav)
-- **Admin** (fero1160?! / selina192338) – Base64-obfuskiert in den statischen Dateien, Role-Check, Inquiries, Contract-Generation
+- **Admin** (fero1160?! / selina192338) – Base64-obfuskiert (auch in React Admin.tsx), Role-Check, Inquiries, Contract-Generation. Öffentlich nicht verlinkt.
 - **Visitenkarten** (Vorder- + Rückseite 90x55mm) mit echtem Logo + QR-Code zu allen Unterseiten (PNG-Exporte liegen bei)
-- QR-Selector + Konami-Code (↑↑↓↓←→←→BA) in index.html → admin-login.html
+- Admin-Bereich nur über direkte URL /admin (React) oder interne Prototypen erreichbar – keine Links aus öffentlichem Index/Mainboard/Unterseiten
 - Alle Unterseiten mit korrekten zukünftigen Sub-Domain-Titeln (shop-fashion.co.at, doner-app.at, assetmarkt.at etc.), Impressum + DSGVO pro Seite, Logo überall
 - Kein "demo"-Text mehr, alle Forms & Buttons produktionsbereit
 
@@ -32,15 +32,15 @@ npm run dev
 React-App: `http://localhost:5173`
 
 Wichtige statische Seiten (werden auch deployed):
-- `designs/index.html` (mit Konami)
-- `static/unterseite1.html` … `static/unterseite16.html` (production static sales pages)
-- `designs/admin-login.html` / `designs/admin-panel.html`
-- `designs/visitenkarte.html`
-- `designs/angebote-qr-selector.html`
-- `public/demos/aether-music-studio.html` (und 17 weitere)
+- `static/index.html` und `static/mainboard.html` (statische Hauptübersicht)
+- `static/unterseite1.html` … `static/unterseite16.html` (production static sales pages – KEINE Admin-Links mehr)
+- `static/kampange.html`, `static/angebote-qr-selector.html`, `static/visitenkarte.html`
+- `public/demos/aether-music-studio.html` (und 17 weitere interaktive Demos)
+- Admin-Prototypen (nicht deployed): `prototypes/admin/admin-login.html` + `admin-panel.html` (nur für Entwickler im Repo)
 
 ## Build & Deployment (Vercel)
 
+### Lokaler Build
 ```powershell
 npm run build
 ```
@@ -52,6 +52,27 @@ Der Build kopiert automatisch `static/` nach `dist/static/`, sodass **beides** f
 
 **vercel.json** + angepasster Build-Script + bereinigte **.vercelignore** (Bilder/Logos/PNGs/SVGs werden mitgenommen) sind entscheidend dafür, dass nach dem Deploy alles korrekt angezeigt wird.
 
+### GitHub Actions + Vercel (recommended CI/CD)
+Es gibt zwei separate Workflows (siehe `.github/workflows/`):
+
+- **[vercel-preview.yml](.github/workflows/vercel-preview.yml)**: Wird bei Pull Requests gegen `master` ausgelöst (oder manuell via "Run workflow"). Führt Preview-Deploy aus.
+- **[vercel-production.yml](.github/workflows/vercel-production.yml)**: Wird bei Pushes auf `master` ausgelöst (oder manuell). Führt Production-Deploy aus.
+
+Beide Workflows folgen exakt dem Vercel-Muster für sichere Builds ohne Source-Code-Exposure:
+
+1. `npm install --global vercel@latest`
+2. `vercel pull --yes --environment=preview|production --token=${{ secrets.VERCEL_TOKEN }}`
+3. `vercel build` (bzw. `vercel build --prod` für Production)
+4. `vercel deploy --prebuilt` (bzw. `vercel deploy --prebuilt --prod`)
+
+**Erforderliche GitHub Secrets** (unter Settings → Secrets and variables → Actions anlegen):
+- `VERCEL_TOKEN` (von https://vercel.com/account/tokens – Scope: Deploy)
+- Optional aber empfohlen für stabile Pulls: `VERCEL_ORG_ID` und `VERCEL_PROJECT_ID`
+
+Nach dem ersten erfolgreichen Run erscheinen Deployments automatisch in Vercel (inkl. Preview-URLs pro PR und Production-URL).
+
+Der `vercel build` Schritt läuft komplett in GitHub Actions. Nur das fertige `.vercel/output`-Artefakt wird zu Vercel hochgeladen (`--prebuilt`). Der angepasste `package.json`-Build (inkl. `static/`-Copy) wird dabei weiterhin ausgeführt.
+
 ## GitHub-Repo-Struktur (was hochgeladen werden muss)
 
 ```
@@ -61,20 +82,31 @@ Der Build kopiert automatisch `static/` nach `dist/static/`, sodass **beides** f
 ├── vercel.json                # SPA-Fallback (statische Dateien haben Vorrang)
 ├── .vercelignore              # Bereinigt – keine Bilder blocken!
 ├── netlify.toml
+├── .github/
+│   └── workflows/
+│       ├── vercel-preview.yml      # PR → Preview-Deploy (vercel pull + build + deploy --prebuilt)
+│       └── vercel-production.yml   # master push → Prod-Deploy (vercel pull + build --prod + deploy --prebuilt --prod)
 ├── src/                       # Komplette React-App (Listings, Verträge mit Preisen, Admin, Kampagne...)
 ├── public/
 │   ├── demos/                 # 18 vollständige interaktive HTML-Demos (AETHER, DÖNERO, Fitness, Immobilien etc.)
 │   └── images/                # Produkt-Vorschau-Bilder
 ├── static/                    # Statische Sovereign-Versionen (werden 1:1 deployed unter /static/)
-│   ├── unterseite1.html … unterseite16.html   # Korrekte <title> = zukünftige Domains (shop-fashion.co.at etc.)
-│   ├── admin-login.html + admin-panel.html    # Vollständig, verschlüsselte Credentials
+│   ├── unterseite1.html … unterseite16.html   # Korrekte <title> = zukünftige Domains (shop-fashion.co.at etc.) – Admin-Links entfernt
 │   ├── visitenkarte.html + visitenkarte-*.png # Mit Logo + QR (druckfertig)
 │   ├── angebote-qr-selector.html
 │   ├── kampange.html
-│   ├── static-index.html      # Mit Konami-Code (↑↑↓↓←→←→BA) → admin
+│   ├── index.html + mainboard.html            # Öffentliche Einstiegsseiten (ohne Admin-Zugang)
 │   ├── logos/                 # 16 individuelle Asset-Logos (SVGs)
-│   └── mainboard.html         # Übersicht (Referenz)
-├── *.md                       # LAUNCH_ROADMAP, 24H_LAUNCH_PLAN, PROJECT_SUMMARY, README
+│   └── images/                # Logo für static Seiten
+├── prototypes/                # Interne / nicht-öffentliche Prototypen (nicht in dist/static/)
+│   └── admin/                 # Admin-Login + Panel (Base64-obfuskiert) – NUR über Repo, nicht verlinkt
+│       ├── admin-login.html
+│       └── admin-panel.html
+├── docs/                      # Projektplanung (nicht Teil der Site)
+│   ├── 24H_LAUNCH_PLAN.md
+│   ├── LAUNCH_ROADMAP.md
+│   └── PROJECT_SUMMARY.md
+├── *.md                       # README (im Root)
 └── (keine dist/, keine node_modules/, keine riesigen generierten PDFs/EXEs)
 ```
 
@@ -85,12 +117,15 @@ Der Build kopiert automatisch `static/` nach `dist/static/`, sodass **beides** f
 
 ## Admin-Zugang (statisch + React)
 
-Statische Versionen: `static/admin-login.html` / `static/admin-panel.html`  
-React: `/admin` (nach Login persistiert in localStorage)
+**Wichtig**: Der Admin-Bereich ist **nicht über die öffentlichen index.html / mainboard / Unterseiten verlinkt** (Links wurden entfernt, Konami-Code gelöscht).
+
+- React App (empfohlen): `/admin` (Login-Formular im SPA, persistiert via localStorage)
+- Statische Prototypen (nur im Quell-Repo, werden nicht deployed): `prototypes/admin/admin-login.html` / `admin-panel.html`
 
 Zugangsdaten (Base64-obfuskiert in den HTML-Dateien):
 - User: fero1160?!
 - Pass: selina192338
+- Weitere Demo-Accounts siehe Code (mod / view)
 
 ## Verträge
 

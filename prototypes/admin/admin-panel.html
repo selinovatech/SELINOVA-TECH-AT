@@ -566,7 +566,7 @@ button { cursor: pointer; }
 ══════════════════════════════════════ -->
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-logo">
-    <img src="selinova-gate-logo.png" alt="SELINOVA-TECH" style="height: 42px; width: auto; margin-right: 8px; vertical-align: middle;" />
+    <img src="../../static/selinova-gate-logo.png" alt="SELINOVA-TECH" style="height: 42px; width: auto; margin-right: 8px; vertical-align: middle;" />
     <div>
       <div class="logo-sub">ADMIN PANEL v3.2</div>
     </div>
@@ -585,13 +585,13 @@ button { cursor: pointer; }
   <a href="#" class="nav-item" onclick="navClick(this,event)"><i class="fa-solid fa-chart-line"></i> Analysen <span class="nb g">NEU</span></a>
 
   <div class="sidebar-section">Marktplatz</div>
-  <a href="mainboard.html" class="nav-item"><i class="fa-solid fa-store"></i> Mainboard</a>
+  <a href="../../static/mainboard.html" class="nav-item"><i class="fa-solid fa-store"></i> Mainboard</a>
   <a href="#" class="nav-item" onclick="navClick(this,event)"><i class="fa-solid fa-tag"></i> Verkaufsangebote <span class="nb">12</span></a>
   <a href="#" class="nav-item" onclick="navClick(this,event)"><i class="fa-solid fa-key"></i> Mietangebote <span class="nb">7</span></a>
   <a href="#" class="nav-item" onclick="navClick(this,event)"><i class="fa-solid fa-handshake"></i> Anfragen</a>
 
   <div class="sidebar-section">Webseiten</div>
-  <a href="mainboard-unterseite1.html" class="nav-item"><i class="fa-solid fa-globe"></i> Unterseiten</a>
+  <a href="../../static/unterseite1.html" class="nav-item"><i class="fa-solid fa-globe"></i> Unterseiten</a>
   <a href="#" class="nav-item" onclick="navClick(this,event)"><i class="fa-solid fa-code"></i> HTML-Templates</a>
   <a href="#" class="nav-item" onclick="navClick(this,event)"><i class="fa-solid fa-file-contract"></i> Verträge &amp; Docs</a>
 
@@ -862,8 +862,8 @@ button { cursor: pointer; }
       <div class="panel">
         <div class="panel-header"><div class="panel-title">Schnellaktionen</div></div>
         <div class="quick-grid">
-          <a href="mainboard.html" class="quick-btn"><i class="fa-solid fa-store"></i><span>Mainboard</span></a>
-          <a href="mainboard-unterseite1.html" class="quick-btn"><i class="fa-solid fa-globe"></i><span>Unterseiten</span></a>
+          <a href="../../static/mainboard.html" class="quick-btn"><i class="fa-solid fa-store"></i><span>Mainboard</span></a>
+          <a href="../../static/unterseite1.html" class="quick-btn"><i class="fa-solid fa-globe"></i><span>Unterseiten</span></a>
           <div class="quick-btn"><i class="fa-solid fa-file-circle-plus"></i><span>Vertrag</span></div>
           <div class="quick-btn"><i class="fa-solid fa-magnifying-glass-chart"></i><span>SEO-Check</span></div>
           <div class="quick-btn"><i class="fa-solid fa-envelope-open-text"></i><span>E-Mail</span></div>
@@ -1106,7 +1106,7 @@ function mnClick(el){
 function logoutAdmin() {
   if (confirm('Admin-Bereich wirklich verlassen?')) {
     localStorage.removeItem('nexus_admin_auth');
-    window.location.href = 'index.html';
+    window.location.href = '../../static/index.html';
   }
 }
 </script>

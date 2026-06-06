@@ -1,0 +1,62 @@
+name: Vercel Preview Deployment
+
+# Preview deployments for Pull Requests (and manual via workflow_dispatch).
+# Follows Vercel recommended GitHub Actions pattern:
+# - npm install --global vercel@latest
+# - vercel pull --yes --environment=preview --token=...
+# - vercel build
+# - vercel deploy --prebuilt
+#
+# This builds on GitHub (source never leaves the runner) and uploads only the prebuilt .vercel/output.
+
+on:
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Pull Vercel Environment Variables (preview)
+        run: vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Build Project with Vercel (prebuilt)
+        run: vercel build
+
+      - name: Deploy to Vercel (prebuilt, preview)
+        id: deploy
+        run: |
+          DEPLOY_URL=$(vercel deploy --prebuilt --token=${{ secrets.VERCEL_TOKEN }})
+          echo "url=$DEPLOY_URL" >> $GITHUB_OUTPUT
+          echo "Preview deployed to: $DEPLOY_URL"
+
+      - name: Deployment Summary
+        run: |
+          echo "### 🔍 Vercel Preview Deployment" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Preview URL:** ${{ steps.deploy.outputs.url }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Triggered by: PR #${{ github.event.number }} (${{ github.event.pull_request.head.ref }})" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Built inside GitHub Actions using \`vercel build\` + \`vercel deploy --prebuilt\`. Source code stays private." >> $GITHUB_STEP_SUMMARY
